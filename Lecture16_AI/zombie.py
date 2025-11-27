@@ -183,12 +183,15 @@ class Zombie:
     def build_behavior_tree(self):
         a1 = Action("목적지 설정", self.set_target_location,800,800)
         a2 = Action("목적지로 이동", self.move_to)
-        root = move_to_target_location = Sequence('지정된 목적지로 이동', a1, a2)
-
         a3 = Action('랜덤 위치 설정', self.set_random_location)
-        wander = Sequence('랜덤 위치로 이동', a3, a2)
+
 
         c1 = Condition('소년이 근처에 있는가', self.if_boy_nearby,7)
+        c2 = Condition('좀비가 공이 더 많은가', self.if_boy_ball_count)
+        root = move_to_target_location = Sequence('지정된 목적지로 이동', a1, a2)
+
+        wander = Sequence('랜덤 위치로 이동', a3, a2)
+
         a4 = Action('소년 추적', self.move_to_boy)
         chase_boy_if_nearby = Sequence('소년이 근처에 있으면 추적', c1, a4)
 

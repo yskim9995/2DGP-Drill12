@@ -134,6 +134,7 @@ class Zombie:
         pass
 
 
+    #좀비와 소년의 볼 개수를 비교하는 함수
     def if_boy_ball_count(self):
         if self.ball_count >= common.boy.ball_count:
             return BehaviorTree.SUCCESS
@@ -199,6 +200,7 @@ class Zombie:
 
 
         root = a6 = Selector('ㅇㅅㅇ' ,chase_boy_if_nearby , patrol)
+
 
 
 
